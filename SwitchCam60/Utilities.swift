@@ -106,7 +106,9 @@ struct ZoomMap {
             let rounded = (t * 2).rounded() / 2   // 3x, 5x ...
             if !candidates.contains(rounded) { candidates.append(rounded) }
         }
-        presets = candidates.filter { $0 >= minDisplay - 0.01 && $0 <= maxDisplay + 0.01 }
+        let minVal = minDisplay
+let maxVal = maxDisplay
+presets = candidates.filter { $0 >= minVal - 0.01 && $0 <= maxVal + 0.01 }
     }
 }
 
